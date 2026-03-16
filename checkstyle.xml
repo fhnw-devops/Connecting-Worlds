@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<!--
+Eine minimale Checkstyle-Konfiguration, die grundlegende Formatierungs- und
+Benennungsregeln (Naming Conventions) erzwingt.
+-->
+<module name="Checker">
+    <!-- Die globale Schweregrad-Einstellung für alle Checks -->
+    <property name="severity" value="error"/>
+    
+    <!-- Maximal erlaubte Zeilenlänge (120 Zeichen ist ein guter Standard) -->
+    <module name="LineLength">
+        <property name="max" value="120"/>
+        <property name="ignorePattern" value="^package.*|^import.*|a href|href|http://|https://|ftp://"/>
+    </module>
+    
+    <!-- Überprüft auf Tabulatoren im Code (sollten vermieden werden) -->
+    <module name="FileTabCharacter"/>
+
+    <!-- Definiert die Regeln für die Überprüfung der Java-Dateien -->
+    <module name="TreeWalker">
+        
+        <!-- NAMING CONVENTIONS -->
+        <module name="PackageName"/>
+        <module name="TypeName"/>
+        <module name="MethodName"/>
+        <module name="LocalVariableName"/>
+        <module name="ConstantName"/>
+
+        <!-- IMPORTS -->
+        <!-- Vermeidet Importe mit "*" (Sternchen) -->
+        <module name="AvoidStarImport"/>
+        <!-- Stellt sicher, dass Importe alphabetisch sortiert sind -->
+        <!--<module name="ImportOrder"/> -->
+        
+        <!-- WHITE SPACE AND FORMATTING -->
+        <!-- Klammern nach Java-Standard -->
+        <module name="LeftCurly"/>
+        <module name="RightCurly"/>
+        <!-- Erfordert Leerzeichen um Operatoren (z.B. '=' oder '+') -->
+        <module name="WhitespaceAround"/>
+        <!-- Erfordert ein Leerzeichen nach einem Keyword (z.B. 'if (') -->
+        <module name="WhitespaceAfter"/>
+        
+        <!-- BLOCKER RULES -->
+        <!-- Keine leeren Blöcke (z.B. leere catch-Blöcke) -->
+        <module name="EmptyBlock"/>
+        <!-- Nur eine Anweisung pro Zeile -->
+        <module name="OneStatementPerLine"/>
+        
+    </module>
+</module>

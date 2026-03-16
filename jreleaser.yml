@@ -1,0 +1,39 @@
+# jreleaser.yml
+# Konfiguration für JReleaser - automatisiert Release-Prozesse (Tagging, Changelog, GitHub/GitLab-Releases)
+
+project:
+  name: service-henz
+  description: "Simple Quarkus REST demo service"
+  authors:
+    - "Janik Henz"
+
+# Release-Konfiguration für GitLab
+release:
+  gitlab:
+    overwrite: true # Überschreibt existierende Releases mit gleichem Tag
+    enabled: true
+    host: gitlab.fhnw.ch # Custom GitLab-Instanz
+    apiEndpoint: https://gitlab.fhnw.ch/api/v4
+    owner: spd/module/devops/hs25/hs25-group10
+    name: service-henz
+    tagName: "v{{projectVersion}}" # Version aus pom.xml
+    releaseName: "Release {{tagName}}"
+
+    # Changelog-Generierung aus Git-Commits
+    changelog:
+      formatted: ALWAYS
+      preset: conventional-commits
+      links: true # Verlinkt Commits im Changelog
+      skipMergeCommits: true # Ignoriert Merge-Commits für saubereren Changelog
+      format: "- ({{commitShortHash}}) {{commitTitle}}"
+
+      # Fügt Changelog zu existierendem CHANGELOG.md hinzu (statt überschreiben)
+      append:
+        enabled: true
+        target: CHANGELOG.md
+        title: "## [{{tagName}}]" # Überschrift pro Release-Version
+
+      # Regex-Ersetzungen für automatische Issue-Verlinkung
+      replacers:
+        - search: "/#(\\d+)/g"
+          replace: "https://gitlab.fhnw.ch/spd/module/devops/hs25/hs25-group10/service-henz/-/issues/$1"

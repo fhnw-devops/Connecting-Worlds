@@ -1,0 +1,14 @@
+quarkus:
+  http:
+    port: 8080
+  log:
+    level: INFO
+  application:
+    name: connecting-worlds
+
+app:
+  chatbots:
+    - name: service-spuhler
+      url: http://localhost:7070/chat?q=
+    - name: roberta
+      url: http://localhost:9090/send?message=
